@@ -3,7 +3,7 @@
 A **tmux monitoring kiosk** for a wall screen: one persistent session, four exclusive views (containers, machine resources, centralized logs, service health) and two ways to switch them, the `kioskctl` CLI and an authenticated HTTP API for a dashboard.
 Built from plain shell scripts, `tmux`, `ctop`, `btop` and a **Textual** health dashboard.
 
-Hosts, addresses and paths live in a git-ignored `.env`; the repository, its tests and its screenshots only use synthetic data. On-screen labels are in French.
+Hosts, addresses and paths live in a git-ignored `.env`; the tests and the Health screenshot use synthetic data, and the other screenshots are real captures anonymized with a local replacement table. On-screen labels are in French.
 
 ![Health view](docs/screenshots/health-dark.svg)
 
@@ -106,7 +106,7 @@ flowchart TD
 ```bash
 make test PYTHON=.venv/bin/python          # tests/tdd/: config, control API, views, tmux smoke tests, under 13 s
 make tnr PYTHON=.venv/bin/python           # tests/tnr/: 21 synthetic scenarios vs frozen render, HTTP and log fingerprints
-make screenshots PYTHON=.venv/bin/python   # SVG captures on synthetic data
+make screenshots PYTHON=.venv/bin/python   # Health SVG captures on synthetic data
 ```
 
 - Smoke tests run a private tmux server with doubles for `ssh`, `ctop`, `btop` and `docker`, a PTY client and a temporary `HOME`; Health tests use synthetic API responses and a frozen clock.
@@ -120,7 +120,7 @@ Details: [docs/wiki/procedures/run-the-tests.md](docs/wiki/procedures/run-the-te
 
 ## Screenshots
 
-Rendered on synthetic data by `scripts/capture.py`: Textual SVG export for Health, `tmux capture-pane` exported by Rich for the other views ([procedure](docs/wiki/procedures/capture-screenshots.md)).
+Rendered by `scripts/capture.py`: Textual SVG export of Health on synthetic data (`make screenshots`); Live, Resources and Logs captured on a running kiosk with `tmux capture-pane`, anonymized by a git-ignored `capture.local.toml`, then exported by Rich (`make screenshots-host`) ([procedure](docs/wiki/procedures/capture-screenshots.md)).
 
 | Live | Resources |
 |---|---|
@@ -139,7 +139,7 @@ Compact layout (80×24): [health](docs/screenshots/health-compact-dark.svg).
 - **Your logs**: `KIOSK_LOG_ROOT` and `KIOSK_LOG_REQUIRE_MOUNT`; the Live probe filter is in `live-logs.sh`.
 - **Screen and display**: rotation and output name in `kiosk-wayland.sh`, font in `foot.ini`, sizes per view in `kiosk-font-size`.
 - **Deployment**: `rsync.sh` copies the runtime to `KIOSK_HOST` without `--delete`; see [Deploy to the kiosk host](docs/wiki/procedures/deploy-to-the-kiosk-host.md).
-- **Every change**: start with a test in `tests/tdd/`, run `make test` and `make tnr`, rerun `make screenshots` after a visible change, then check each switched view on the screen.
+- **Every change**: start with a test in `tests/tdd/`, run `make test` and `make tnr`, rerun `make screenshots` (and `make screenshots-host`) after a visible change, then check each switched view on the screen.
 
 Project knowledge for humans and coding agents: [docs/wiki/index.md](docs/wiki/index.md) and [AGENTS.md](AGENTS.md).
 

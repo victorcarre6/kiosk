@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- **Update** [Capture screenshots](/procedures/capture-screenshots.md): Live, Resources and Logs captured from a running kiosk, anonymized by a same-length replacement table.
 - **Creation** [Health input contract](/concepts/health-input-contract.md).
 - **Update** [Capture screenshots](/procedures/capture-screenshots.md): script moved to `scripts/capture.py`, captures renamed `{view}-dark.svg`.
 - **Update** [Terminal renderer](/components/terminal-renderer.md): screen capture with `kiosk-screenshot.sh`.

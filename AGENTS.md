@@ -17,7 +17,8 @@ Kiosk is a persistent tmux session for a monitoring screen, with four exclusive 
 python3 -m venv .venv && .venv/bin/pip install -r requirements-health.txt
 make test PYTHON=.venv/bin/python         # needs tmux; no network, no .env
 make tnr PYTHON=.venv/bin/python          # frozen quality references
-make screenshots PYTHON=.venv/bin/python  # SVG captures on synthetic data
+make screenshots PYTHON=.venv/bin/python  # Health SVG captures on synthetic data
+make screenshots-host PYTHON=.venv/bin/python  # real tmux views, anonymized by capture.local.toml
 ```
 
 ## Rules
