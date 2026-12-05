@@ -1,0 +1,179 @@
+[
+  {
+    "id": "burst-0",
+    "profile": "burst",
+    "variant": 0
+  },
+  {
+    "id": "burst-4",
+    "profile": "burst",
+    "variant": 4
+  },
+  {
+    "id": "burst-5",
+    "profile": "burst",
+    "variant": 5
+  },
+  {
+    "expected": [
+      200,
+      {
+        "view": "resources"
+      }
+    ],
+    "id": "http-ok-1",
+    "profile": "http-ok",
+    "request": {
+      "view": "resources"
+    },
+    "token": "synthetic-token"
+  },
+  {
+    "expected": [
+      200,
+      {
+        "view": "logs"
+      }
+    ],
+    "id": "http-ok-2",
+    "profile": "http-ok",
+    "request": {
+      "view": "logs"
+    },
+    "token": "synthetic-token"
+  },
+  {
+    "expected": [
+      200,
+      {
+        "view": "resources"
+      }
+    ],
+    "id": "http-ok-5",
+    "profile": "http-ok",
+    "request": {
+      "view": "resources"
+    },
+    "token": "synthetic-token"
+  },
+  {
+    "expected": [
+      401,
+      {
+        "error": "unauthorized"
+      }
+    ],
+    "id": "http-refused-2",
+    "profile": "http-refused",
+    "request": {
+      "view": "logs"
+    },
+    "token": "invalid-2"
+  },
+  {
+    "expected": [
+      401,
+      {
+        "error": "unauthorized"
+      }
+    ],
+    "id": "http-refused-4",
+    "profile": "http-refused",
+    "request": {
+      "view": "live"
+    },
+    "token": "invalid-4"
+  },
+  {
+    "expected": [
+      401,
+      {
+        "error": "unauthorized"
+      }
+    ],
+    "id": "http-refused-5",
+    "profile": "http-refused",
+    "request": {
+      "view": "resources"
+    },
+    "token": "invalid-5"
+  },
+  {
+    "id": "incident-1",
+    "profile": "incident",
+    "variant": 1
+  },
+  {
+    "id": "incident-4",
+    "profile": "incident",
+    "variant": 4
+  },
+  {
+    "id": "incident-5",
+    "profile": "incident",
+    "variant": 5
+  },
+  {
+    "expected": [
+      "\"GET /health HTTP/1.1\" 503 -"
+    ],
+    "id": "live-0",
+    "lines": [
+      "\"GET /health?probe=0 HTTP/1.1\" 204 -",
+      "\"GET /health HTTP/1.1\" 503 -"
+    ],
+    "profile": "live"
+  },
+  {
+    "expected": [
+      "\"GET /healthz HTTP/1.1\" 503 -"
+    ],
+    "id": "live-1",
+    "lines": [
+      "\"GET /healthz?probe=1 HTTP/1.1\" 204 -",
+      "\"GET /healthz HTTP/1.1\" 503 -"
+    ],
+    "profile": "live"
+  },
+  {
+    "expected": [
+      "\"GET /ready HTTP/1.1\" 503 -"
+    ],
+    "id": "live-2",
+    "lines": [
+      "\"GET /ready?probe=2 HTTP/1.1\" 204 -",
+      "\"GET /ready HTTP/1.1\" 503 -"
+    ],
+    "profile": "live"
+  },
+  {
+    "id": "nominal-1",
+    "profile": "nominal",
+    "variant": 1
+  },
+  {
+    "id": "nominal-4",
+    "profile": "nominal",
+    "variant": 4
+  },
+  {
+    "id": "nominal-5",
+    "profile": "nominal",
+    "variant": 5
+  },
+  {
+    "id": "recovery-1",
+    "profile": "recovery",
+    "variant": 1
+  },
+  {
+    "id": "recovery-3",
+    "profile": "recovery",
+    "variant": 3
+  },
+  {
+    "id": "recovery-5",
+    "profile": "recovery",
+    "variant": 5
+  }
+]

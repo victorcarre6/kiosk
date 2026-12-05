@@ -1,0 +1,278 @@
+{
+  "burst-0": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 120
+    },
+    "sha256": "7672f51d03c6bf8901a76d2cc6544820818e3fabe78d4531f2aec33d49fde630"
+  },
+  "burst-1": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 121
+    },
+    "sha256": "3a0964952558fdabcc4aa0430c8ce206ae9324fba3132710411f5840cb30c999"
+  },
+  "burst-2": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 122
+    },
+    "sha256": "306ade7834bcf58b77c1a6ac4a5861a7493f02f9af68860b8fe07610ece84207"
+  },
+  "burst-3": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 123
+    },
+    "sha256": "e65f6f6752f1bde1ef1b569c67d568eb29a21c50851c32e7c1b08bfb067e514b"
+  },
+  "burst-4": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 124
+    },
+    "sha256": "caf8d7b9b4f85c10a38b8ebef950e96a8c57236f283457349ab9dcc7b6a0773d"
+  },
+  "burst-5": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 125
+    },
+    "sha256": "ec64819b03175830d6eaf8fca6319ab3a5076ced572bd21f480c983e82b78520"
+  },
+  "http-ok-0": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "682407592b80c5412d228fb2bb2ef4a35fe41b9470822352201acc400981c7f2"
+  },
+  "http-ok-1": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "d07b0203d25ac6baa6f54da90268554f0cc0820f755d39faf9e90b5c3e7a2aed"
+  },
+  "http-ok-2": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "64bbb8390d80d2b560d4ca34a36807ae0cd2c75bac5768170abb73731d101cd0"
+  },
+  "http-ok-3": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "9302878ae3a5fbcd387c011cf6a1f17478cb922b079965f0b8d2014080b5c881"
+  },
+  "http-ok-4": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "682407592b80c5412d228fb2bb2ef4a35fe41b9470822352201acc400981c7f2"
+  },
+  "http-ok-5": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "d07b0203d25ac6baa6f54da90268554f0cc0820f755d39faf9e90b5c3e7a2aed"
+  },
+  "http-refused-0": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "http-refused-1": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "http-refused-2": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "http-refused-3": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "http-refused-4": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "http-refused-5": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "c174856f542c7711e487b82db598454928b6c499ffb72a81d3ad9360f94e031b"
+  },
+  "incident-0": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "1a0cad9a57dff7b85d67d088c7995792c909ca8454f3b5465c9192ece896773e"
+  },
+  "incident-1": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "4084b26f6e106b2dd97654a873022831508da08ce0bec4f6982eacb55d943360"
+  },
+  "incident-2": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "d803eb4f2d47cbc5b5b79c806e644ad1226422043d9a14bf7251dee7838f341f"
+  },
+  "incident-3": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "13b45bdd066ef47d27480c2c1c8d1ba7090a43fcbd3bf43e9301ba87c7310ab4"
+  },
+  "incident-4": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "678d86e8cc369645baf0e3f80542bbc77b7353c4f97cef225ea28065bf31569a"
+  },
+  "incident-5": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "f6f6ae89d289ed6a61450fccbb092b56031e75ae0b4bb6d3cd7836d37543fd68"
+  },
+  "live-0": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "225fdd6fd7e2045cafec5eb3d3be0612014b4f4450de551a8ec419f25cb3e54b"
+  },
+  "live-1": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "28946ee4b589cdbb383f34c6ecced7471126519fc39abf7c006e934a5bfd155f"
+  },
+  "live-2": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "ff471974b9b72c8ec65b9177682fa897f0c97d15a8e184c8f74b4b82c472381a"
+  },
+  "live-3": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "a8cfcc99c2846f39fa584e58c79341ee3f767117f74b26d5bb858dc2f47e8690"
+  },
+  "live-4": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "714aeae9a625cc2765bd2c0556135f05c7ebefd53c49151b5c4883307a4be9d3"
+  },
+  "live-5": {
+    "metrics": {
+      "contract_score": 1.0
+    },
+    "sha256": "e5a7668b704dbfe1f5f554484b94083fc1275b2a957fe9977c783f9944803d5f"
+  },
+  "nominal-0": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "c493503e26d5847c2c0efd3a6d3d1fcbb90c76ae35d7541d89109737191dba4a"
+  },
+  "nominal-1": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "99ebf2bce4f3eca362d3340320c40e99bf14165a8d31c107432fdd8a1c2399d6"
+  },
+  "nominal-2": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "012fbca3a691f1290d40b2f4606aa0ef2b867180b926691b6a67668e172da59c"
+  },
+  "nominal-3": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "2b2c2cf6aee631ccb65ff9ca4d5f7441b59fb94870b307475d0337fc3a0821c0"
+  },
+  "nominal-4": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "d9717bf1b82aa5d3778604a1392375d5535417e7986f0f5d7a3d848c2faa2a5a"
+  },
+  "nominal-5": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "b03d7fda0748a3300e388d0d088a1f6716675e7a4d12496a43d9647aaa89d163"
+  },
+  "recovery-0": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "9b5b15c5590fc29d5c257b45357a9e7110570a8889da42c485f525b1012a8f71"
+  },
+  "recovery-1": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "821423cfa1162b3a23789bf1279112d4178956b801d13e31acb4f6e1c729d5d9"
+  },
+  "recovery-2": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "6e31768333114d3111eceb658dcb8225bf1f7b74c9bd22311aab6de0b674a6cb"
+  },
+  "recovery-3": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "08ad8dc70e1f80fe21820bfdf73e7e276234d3d73f5d5b4dd396adc6ce801309"
+  },
+  "recovery-4": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "7fcb01205e5bfaf1bc939a332e976be08de7b8a17352a280f9d459bcee1a1bce"
+  },
+  "recovery-5": {
+    "metrics": {
+      "contract_score": 1.0,
+      "last_nonempty_lines": 126
+    },
+    "sha256": "efeb1b1d7eb2130338fae13595e9f03f76f876594af0ea044466f819e952529b"
+  }
+}
