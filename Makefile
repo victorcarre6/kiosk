@@ -4,7 +4,7 @@ export PYTHONHASHSEED := 0
 export PYTHONDONTWRITEBYTECODE := 1
 export PYTHONPATH := data/tnr:tests
 
-.PHONY: test smoke tnr tnr-freeze latency-baseline screenshots
+.PHONY: test smoke tnr tnr-freeze latency-baseline screenshots screenshots-host
 
 test:
 	timeout 13s $(PYTHON) -m unittest discover -s tests/tdd
@@ -23,3 +23,6 @@ latency-baseline:
 
 screenshots:
 	$(PYTHON) scripts/capture.py
+
+screenshots-host:
+	. ./kiosk-env.sh && $(PYTHON) scripts/capture.py --host
