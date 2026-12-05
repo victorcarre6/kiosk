@@ -4,7 +4,7 @@ export PYTHONHASHSEED := 0
 export PYTHONDONTWRITEBYTECODE := 1
 export PYTHONPATH := data/tnr:tests
 
-.PHONY: test smoke tnr tnr-freeze latency-baseline
+.PHONY: test smoke tnr tnr-freeze latency-baseline screenshots
 
 test:
 	timeout 13s $(PYTHON) -m unittest discover -s tests/tdd
@@ -20,3 +20,6 @@ tnr:
 
 latency-baseline:
 	$(PYTHON) tests/latency.py
+
+screenshots:
+	$(PYTHON) scripts/capture.py
