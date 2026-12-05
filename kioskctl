@@ -1,0 +1,97 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SESSION=${KIOSK_SESSION:-kiosk}
+COMMAND=${1:-}
+VIEW=${2:-}
+
+usage() {
+    usage_content="Usage: $0 status | switch <live|health|resources|logs>"
+    printf '%s\n' "$usage_content" >&2
+}
+
+validate_view() {
+    case "$1" in
+        live|health|resources|logs) ;;
+        *)
+            usage
+
+            exit 1
+            ;;
+    esac
+}
+
+show_status() {
+    status_line=$(tmux show-environment -t "$SESSION" KIOSK_VIEW 2>/dev/null || true)
+    if [ -z "$status_line" ]; then
+        printf 'unknown\n'
+
+        return
+    fi
+
+    printf '%s\n' "${status_line#KIOSK_VIEW=}"
+}
+
+switch_view() {
+    validate_view "$1"
+    if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+        error_content="Session tmux absente : $SESSION"
+        printf '%s\n' "$error_content" >&2
+
+        exit 1
+    fi
+
+    # one switch at a time
+    lock_file="/tmp/kiosk-${UID}.lock"
+    exec 9>"$lock_file"
+    flock 9
+
+    # font size fitted to the content
+    case "$1" in
+        resources) font_size=compact ;;
+        *) font_size=readable ;;
+    esac
+    KIOSK_SESSION="$SESSION" "$SCRIPT_DIR/kiosk-font-size" "$font_size"
+
+    # off-screen build
+    next_window="next-$$"
+    builder="$SCRIPT_DIR/kiosk-$1.sh"
+    if ! KIOSK_SESSION="$SESSION" KIOSK_WINDOW="$next_window" "$builder"; then
+        tmux kill-window -t "$SESSION:$next_window" 2>/dev/null || true
+
+        exit 1
+    fi
+    next_id=$(tmux display-message -p -t "$SESSION:$next_window" '#{window_id}')
+
+    # switch the attached clients
+    tmux select-window -t "$next_id"
+    while IFS= read -r client_tty; do
+        tmux switch-client -c "$client_tty" -t "$next_id"
+    done < <(tmux list-clients -t "$SESSION" -F '#{client_tty}' 2>/dev/null || true)
+
+    # remove the previous view
+    while IFS= read -r window_id; do
+        if [ "$window_id" != "$next_id" ]; then
+            tmux kill-window -t "$window_id"
+        fi
+    done < <(tmux list-windows -t "$SESSION" -F '#{window_id}')
+
+    tmux rename-window -t "$next_id" "$1"
+    tmux set-environment -t "$SESSION" KIOSK_VIEW "$1"
+    printf '%s\n' "$1"
+}
+
+case "$COMMAND" in
+    status)
+        show_status
+        ;;
+    switch)
+        switch_view "$VIEW"
+        ;;
+    *)
+        usage
+
+        exit 1
+        ;;
+esac

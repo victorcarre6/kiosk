@@ -1,0 +1,43 @@
+#!/bin/bash
+set -e
+
+SIZE=${1:-}
+SESSION=${KIOSK_SESSION:-kiosk}
+WTYPE="$HOME/.local/bin/wtype"
+
+if [ ! -x "$WTYPE" ]; then
+    WTYPE=$(command -v wtype || true)
+fi
+
+if ! tmux list-clients -t "$SESSION" -F '#{client_termname}' 2>/dev/null | \
+    grep -qx foot; then
+    exit 0
+fi
+
+if [ -z "$WTYPE" ]; then
+    echo "wtype is required to resize Foot" >&2
+    exit 1
+fi
+
+foot_pid=$(pgrep -u "$(id -u)" -x foot | head -n 1)
+wayland_display=$(tr '\0' '\n' < "/proc/$foot_pid/environ" | \
+    sed -n 's/^WAYLAND_DISPLAY=//p')
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export WAYLAND_DISPLAY="$wayland_display"
+
+# reference compact size
+"$WTYPE" -M ctrl -P 0 -p 0 -m ctrl
+
+case "$SIZE" in
+    compact) ;;
+    readable)
+        "$WTYPE" -M ctrl -P equal -p equal -m ctrl
+        ;;
+    *)
+        echo "Usage: $0 compact | readable" >&2
+        exit 1
+        ;;
+esac
+
+# propagate SIGWINCH up to tmux
+sleep 0.5

@@ -1,0 +1,16 @@
+# internal tracking and local tooling
+lab/
+.claude/
+.venv/
+
+# local configuration
+.env
+*.local.*
+
+# data: only the frozen TNR samples are published
+data/*
+!data/tnr/
+
+# bytecode
+__pycache__/
+*.pyc

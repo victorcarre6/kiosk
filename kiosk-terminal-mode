@@ -1,0 +1,102 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+MODE=${1:-status}
+CONFIG_DIR="$HOME/.config/kiosk"
+MODE_FILE="$CONFIG_DIR/terminal-mode"
+BTOP_CONFIG="$HOME/.config/btop/btop_small.conf"
+BTOP_BACKUP="$HOME/.config/btop/btop_small.legacy.conf"
+
+# hosts from the local configuration
+. "$SCRIPT_DIR/kiosk-env.sh"
+: "${KIOSK_DOCKER_HOST:?copy .env.example to .env}"
+: "${KIOSK_OPTIONAL_HOST:?copy .env.example to .env}"
+: "${KIOSK_MAC_HOST:?copy .env.example to .env}"
+HOSTS=("$KIOSK_DOCKER_HOST" "$KIOSK_OPTIONAL_HOST" "$KIOSK_MAC_HOST")
+
+set_local_graph() {
+    local symbol=$1
+    local temporary="${BTOP_CONFIG}.tmp"
+
+    sed "s/^graph_symbol = .*/graph_symbol = \"$symbol\"/" \
+        "$BTOP_CONFIG" > "$temporary"
+    mv "$temporary" "$BTOP_CONFIG"
+}
+
+backup_local_graph() {
+    if [ ! -f "$BTOP_BACKUP" ]; then
+        cp -p "$BTOP_CONFIG" "$BTOP_BACKUP"
+    fi
+}
+
+set_remote_graph() {
+    local host=$1
+    local symbol=$2
+
+    ssh -o BatchMode=yes -o ConnectTimeout=3 "$host" \
+        "config=\"\$HOME/.config/btop/btop_small.conf\"; temporary=\"\${config}.tmp\"; sed 's/^graph_symbol = .*/graph_symbol = \"$symbol\"/' \"\$config\" > \"\$temporary\"; mv \"\$temporary\" \"\$config\""
+}
+
+backup_remote_graph() {
+    local host=$1
+
+    ssh -o BatchMode=yes -o ConnectTimeout=3 "$host" \
+        'config="$HOME/.config/btop/btop_small.conf"; backup="$HOME/.config/btop/btop_small.legacy.conf"; if [ ! -f "$backup" ]; then cp -p "$config" "$backup"; fi'
+}
+
+restore_graphs() {
+    if [ -f "$BTOP_BACKUP" ]; then
+        cp -p "$BTOP_BACKUP" "$BTOP_CONFIG"
+    fi
+
+    for host in "${HOSTS[@]}"; do
+        ssh -o BatchMode=yes -o ConnectTimeout=3 "$host" \
+            'backup="$HOME/.config/btop/btop_small.legacy.conf"; config="$HOME/.config/btop/btop_small.conf"; if [ -f "$backup" ]; then cp -p "$backup" "$config"; fi' || true
+    done
+}
+
+enable_wayland() {
+    command -v cage >/dev/null
+    command -v foot >/dev/null
+    command -v wlr-randr >/dev/null
+
+    backup_local_graph
+    for host in "${HOSTS[@]}"; do
+        backup_remote_graph "$host"
+    done
+
+    set_local_graph braille
+    for host in "${HOSTS[@]}"; do
+        set_remote_graph "$host" braille
+    done
+
+    mkdir -p "$CONFIG_DIR"
+    printf 'wayland\n' > "$MODE_FILE"
+}
+
+enable_legacy() {
+    restore_graphs
+    mkdir -p "$CONFIG_DIR"
+    printf 'legacy\n' > "$MODE_FILE"
+}
+
+case "$MODE" in
+    wayland)
+        enable_wayland
+        ;;
+    legacy)
+        enable_legacy
+        ;;
+    status)
+        if [ -f "$MODE_FILE" ]; then
+            cat "$MODE_FILE"
+        else
+            echo legacy
+        fi
+        ;;
+    *)
+        echo "Usage: $0 status | wayland | legacy" >&2
+        exit 1
+        ;;
+esac

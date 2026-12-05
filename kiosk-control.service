@@ -1,0 +1,13 @@
+[Unit]
+Description=Kiosk TTY control API
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/kiosk/control.env
+ExecStart=%h/scripts/kiosk/kiosk-control.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
