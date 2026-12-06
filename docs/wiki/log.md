@@ -1,5 +1,9 @@
 # Wiki log
 
+## 2026-12-06
+
+- **Update** [Capture screenshots](/procedures/capture-screenshots.md): SVG rasterized to PNG by `scripts/rasterize.py`, README shows each portrait view full width.
+
 ## 2026-12-05
 
 - **Update** [Capture screenshots](/procedures/capture-screenshots.md): Live, Resources and Logs captured from a running kiosk, anonymized by a same-length replacement table.

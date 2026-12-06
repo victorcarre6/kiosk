@@ -5,7 +5,7 @@ Built from plain shell scripts, `tmux`, `ctop`, `btop` and a **Textual** health 
 
 Hosts, addresses and paths live in a git-ignored `.env`; the tests and the Health screenshot use synthetic data, and the other screenshots are real captures anonymized with a local replacement table. On-screen labels are in French.
 
-![Health view](docs/screenshots/health-dark.svg)
+![Health view](docs/screenshots/health-dark.png)
 
 ---
 
@@ -15,6 +15,7 @@ Hosts, addresses and paths live in a git-ignored `.env`; the tests and the Healt
 - **For the Health view**: Python 3 with `textual` (`requirements-health.txt`), and a status API with the [Health input contract](docs/wiki/concepts/health-input-contract.md), such as Omphalos.
 - **For the Logs view**: a directory of project `*.log` files, usually a mounted share (`KIOSK_LOG_ROOT`).
 - **To test it and capture screenshots**: Python 3, `tmux`, GNU `make` and `timeout` (coreutils). No network and no `.env` needed.
+- **To rasterize the screenshots** (optional): Playwright with its Chromium, in a dedicated Python virtualenv (`PLAYWRIGHT_PYTHON`).
 
 ```bash
 cp .env.example .env              # set the hosts by role, the status API URL and the log root
@@ -106,7 +107,7 @@ flowchart TD
 ```bash
 make test PYTHON=.venv/bin/python          # tests/tdd/: config, control API, views, tmux smoke tests, under 13 s
 make tnr PYTHON=.venv/bin/python           # tests/tnr/: 21 synthetic scenarios vs frozen render, HTTP and log fingerprints
-make screenshots PYTHON=.venv/bin/python   # Health SVG captures on synthetic data
+make screenshots PYTHON=.venv/bin/python PLAYWRIGHT_PYTHON=<playwright python>   # Health captures on synthetic data, SVG then PNG
 ```
 
 - Smoke tests run a private tmux server with doubles for `ssh`, `ctop`, `btop` and `docker`, a PTY client and a temporary `HOME`; Health tests use synthetic API responses and a frozen clock.
@@ -120,15 +121,25 @@ Details: [docs/wiki/procedures/run-the-tests.md](docs/wiki/procedures/run-the-te
 
 ## Screenshots
 
-Rendered by `scripts/capture.py`: Textual SVG export of Health on synthetic data (`make screenshots`); Live, Resources and Logs captured on a running kiosk with `tmux capture-pane`, anonymized by a git-ignored `capture.local.toml`, then exported by Rich (`make screenshots-host`) ([procedure](docs/wiki/procedures/capture-screenshots.md)).
+Rendered by `scripts/capture.py`: Textual SVG export of Health on synthetic data (`make screenshots`); Live, Resources and Logs captured on a running kiosk with `tmux capture-pane`, anonymized by a git-ignored `capture.local.toml`, then exported by Rich (`make screenshots-host`). `scripts/rasterize.py` then renders each SVG to PNG in Chromium, offline ([procedure](docs/wiki/procedures/capture-screenshots.md)). The screen is portrait, so each view takes the full width.
 
-| Live | Resources |
-|---|---|
-| ![Live](docs/screenshots/live-dark.svg) | ![Resources](docs/screenshots/resources-dark.svg) |
-| **Logs** | **Health** |
-| ![Logs](docs/screenshots/logs-dark.svg) | ![Health](docs/screenshots/health-dark.svg) |
+**Live**
 
-Compact layout (80×24): [health](docs/screenshots/health-compact-dark.svg).
+![Live](docs/screenshots/live-dark.png)
+
+**Resources**
+
+![Resources](docs/screenshots/resources-dark.png)
+
+**Logs**
+
+![Logs](docs/screenshots/logs-dark.png)
+
+**Health**
+
+![Health](docs/screenshots/health-dark.png)
+
+Compact layout (80×24): [health](docs/screenshots/health-compact-dark.png).
 
 ---
 

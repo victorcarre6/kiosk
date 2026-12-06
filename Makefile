@@ -1,4 +1,5 @@
 PYTHON ?= python3
+PLAYWRIGHT_PYTHON ?= $(PYTHON)
 export TZ := UTC
 export PYTHONHASHSEED := 0
 export PYTHONDONTWRITEBYTECODE := 1
@@ -23,6 +24,8 @@ latency-baseline:
 
 screenshots:
 	$(PYTHON) scripts/capture.py
+	$(PLAYWRIGHT_PYTHON) scripts/rasterize.py
 
 screenshots-host:
 	. ./kiosk-env.sh && $(PYTHON) scripts/capture.py --host
+	$(PLAYWRIGHT_PYTHON) scripts/rasterize.py
